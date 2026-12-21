@@ -46,7 +46,7 @@ pintrk('page');
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/img/capa-480.webp 480w, assets/img/capa.webp 760w" imagesizes="(min-width:820px) 380px, 150px">
 <script type="application/ld+json">
 
-{"@context":"https://schema.org","@type":"Book","name":"Cavando o Poço em Tempo de Crise","alternativeHeadline":"Uma jornada de fé, resiliência e recomeços","author":{"@type":"Person","name":"Isabel Araújo Barros"},"publisher":{"@type":"Organization","name":"Editora Estampa"},"inLanguage":"pt-BR","isbn":"978-65-6039-201-4","numberOfPages":102,"datePublished":"2026","image":"https://cavando-p-c-ae.vercel.app/assets/img/capa.webp","url":"https://cavando-p-c-ae.vercel.app/","workExample":{"@type":"Book","bookFormat":"https://schema.org/EBook","encodingFormat":"application/pdf","name":"Cavando o Poço em Tempo de Crise (e-book em PDF)","numberOfPages":102,"offers":{"@type":"Offer","price":"19.90","priceCurrency":"BRL","availability":"https://schema.org/InStock","url":"https://pay.hotmart.com/N107559304K?checkoutMode=10"}}}
+{"@context":"https://schema.org","@type":"Book","name":"Cavando o Poço em Tempo de Crise","alternativeHeadline":"Uma jornada de fé, resiliência e recomeços","author":{"@type":"Person","name":"Isabel Araújo Barros","jobTitle":"Psicopedagoga","image":"https://cavando-p-c-ae.vercel.app/assets/img/autora.webp"},"publisher":{"@type":"Organization","name":"Editora Estampa"},"inLanguage":"pt-BR","isbn":"978-65-6039-201-4","numberOfPages":102,"datePublished":"2026","image":"https://cavando-p-c-ae.vercel.app/assets/img/capa.webp","url":"https://cavando-p-c-ae.vercel.app/","workExample":{"@type":"Book","bookFormat":"https://schema.org/EBook","encodingFormat":"application/pdf","name":"Cavando o Poço em Tempo de Crise (e-book em PDF)","numberOfPages":102,"offers":{"@type":"Offer","price":"19.90","priceCurrency":"BRL","availability":"https://schema.org/InStock","url":"https://pay.hotmart.com/N107559304K?checkoutMode=10"}}}
 </script>
 <style>
 :root{--bg:#F7F9FC;--sand:#E7EDF5;--cacau:#18324A;--terra:#486A88;--gold:#A98C5B;--ink:#182430;--mute:#667585;--cta:#1E4B70;--cta2:#153854;--line:rgba(24,50,74,.14);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
@@ -154,6 +154,27 @@ footer strong{color:#fff;font-weight:600}footer a{color:inherit;text-decoration:
 @media(min-width:820px){.preview-layout{grid-template-columns:1fr 1fr;gap:68px}.preview-copy{text-align:left}.preview-copy .btn{margin-left:0}.preview-image{width:300px}.reader-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:819px){.hero .cover{width:118px;margin-bottom:12px}.hero h1{font-size:clamp(1.7rem,7.5vw,2.1rem);margin-bottom:.45em}.hero .sub{font-size:.95rem;line-height:1.45}.hero .price{font-size:2.35rem}.hero .note{font-size:.75rem}.hero{padding:18px 0 24px}.preview-copy .btn{margin-top:14px}}
 
+
+/* Autora: retrato original, autoridade editorial e prova de publicação. */
+.author-section{background:var(--sand)}
+.author-layout{display:grid;gap:24px;align-items:center}
+.author-portrait{margin:0 auto;width:min(100%,300px)}
+.author-portrait img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 20px 44px -28px #18324a99}
+.author-copy .eyebrow{margin-bottom:12px}
+.author-copy h2{margin-bottom:8px}
+.author-credentials{color:var(--terra);font-weight:650;font-size:1rem;line-height:1.5;margin-bottom:18px}
+.author-copy p:not(.eyebrow):not(.author-highlight){line-height:1.6}
+.author-highlight{border-left:3px solid var(--gold);font:italic 1.24rem/1.45 var(--serif);padding:4px 0 4px 16px;margin:20px 0 0;color:var(--cacau)}
+.launch-proof{border-top:1px solid var(--line);padding-top:24px;margin-top:30px;display:grid;gap:18px;align-items:center}
+.launch-copy h3{font-size:1.5rem}.launch-copy p{font-size:.93rem;margin-bottom:10px}
+.launch-proof .photos{max-width:360px;width:100%;margin:auto}
+.launch-proof .photos img{aspect-ratio:4/5;object-position:center}
+@media(min-width:820px){
+.author-layout{grid-template-columns:minmax(240px,320px) 1fr;gap:56px;max-width:900px}
+.author-portrait{width:100%;max-width:320px}
+.launch-proof{grid-template-columns:1fr 280px;gap:40px;max-width:900px;margin-top:35px;padding-top:28px}
+}
+
 </style>
 </head>
 <body>
@@ -248,17 +269,29 @@ footer strong{color:#fff;font-weight:600}footer a{color:inherit;text-decoration:
  </div>
 </section>
 
-<section aria-labelledby="t3">
- <div class="wrap proof">
-  <div class="photos">
-   <figure><img src="assets/img/obra-real.webp" width="1000" height="1500" loading="lazy" decoding="async" alt="Isabel Araújo Barros lendo um trecho do livro no evento de lançamento"><figcaption>A autora no lançamento.</figcaption></figure>
-   <figure><img src="assets/img/evento-3.webp" width="1365" height="2048" loading="lazy" decoding="async" alt="Leitores segurando exemplares do livro diante do painel da capa, no evento de lançamento"><figcaption>Leitores no evento, em Imperatriz (MA).</figcaption></figure>
+<section class="author-section" aria-labelledby="author-name">
+ <div class="wrap author-layout">
+  <figure class="author-portrait">
+   <img src="assets/img/autora.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Isabel Araújo Barros, autora de Cavando o Poço em Tempo de Crise, com seu livro">
+  </figure>
+  <div class="author-copy">
+   <p class="eyebrow">Conheça a autora</p>
+   <h2 id="author-name">Isabel Araújo Barros</h2>
+   <p class="author-credentials">Psicopedagoga, educadora, escritora e mulher de fé.</p>
+   <p>Com uma trajetória dedicada à educação, Isabel desenvolveu um olhar sensível sobre as pessoas, suas histórias e seus desafios.</p>
+   <p>Em sua primeira obra, <em>Cavando o Poço em Tempo de Crise</em>, transforma suas próprias experiências de perdas e recomeços em reflexões sobre fé, resiliência e esperança.</p>
+   <p class="author-highlight">Mais do que escrever sobre fé, Isabel compartilha uma fé vivida.</p>
   </div>
-  <div>
-   <p class="eyebrow">Um livro real, de Isabel Araújo Barros</p>
-   <h2 id="t3">Publicado em 2026 pela Editora Estampa.</h2>
-   <p class="mute">Isabel construiu sua trajetória na educação. Esta é sua primeira obra, escrita com fé e sensibilidade a partir de vivências pessoais, lançada em evento com leitores e agora também em versão digital.</p>
-   <p class="isbn">ISBN 978-65-6039-201-4 · Editora Estampa, Imperatriz (MA)</p>
+ </div>
+ <div class="wrap launch-proof">
+  <div class="launch-copy">
+   <h3 id="t3">Uma obra publicada, uma história compartilhada.</h3>
+   <p class="mute">Lançado em Imperatriz (MA) pela Editora Estampa, em 2026, o livro chegou às mãos dos leitores antes de ganhar sua versão digital.</p>
+   <p class="isbn">ISBN 978-65-6039-201-4 · Editora Estampa</p>
+  </div>
+  <div class="photos" aria-labelledby="t3">
+   <figure><img src="assets/img/obra-real.webp" width="1000" height="1500" loading="lazy" decoding="async" alt="Isabel Araújo Barros lendo um trecho do livro durante o lançamento"><figcaption>A autora no lançamento.</figcaption></figure>
+   <figure><img src="assets/img/evento-3.webp" width="1365" height="2048" loading="lazy" decoding="async" alt="Leitores segurando exemplares do livro no lançamento"><figcaption>Leitores no evento, em Imperatriz (MA).</figcaption></figure>
   </div>
  </div>
 </section>

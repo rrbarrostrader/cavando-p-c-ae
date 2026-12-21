@@ -43,7 +43,7 @@ pintrk('page');
 <meta name="twitter:description" content="Uma leitura sobre fé, resiliência e recomeços. Livro digital por R$ 27,90.">
 <meta name="twitter:image" content="https://cavando-p-c-ae.vercel.app/assets/img/capa.webp">
 <link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/img/capa-480.webp 480w, assets/img/capa.webp 760w" imagesizes="(min-width:820px) 380px, 150px">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/img/capa-480.webp 480w, assets/img/capa.webp 760w" imagesizes="(min-width:820px) 320px, 118px">
 <script type="application/ld+json">
 
 {"@context":"https://schema.org","@type":"Book","name":"Cavando o Poço em Tempo de Crise","alternativeHeadline":"Uma jornada de fé, resiliência e recomeços","author":{"@type":"Person","name":"Isabel Araújo Barros","jobTitle":"Psicopedagoga","image":"https://cavando-p-c-ae.vercel.app/assets/img/autora.webp"},"publisher":{"@type":"Organization","name":"Editora Estampa"},"inLanguage":"pt-BR","isbn":"978-65-6039-201-4","numberOfPages":102,"datePublished":"2026","image":"https://cavando-p-c-ae.vercel.app/assets/img/capa.webp","url":"https://cavando-p-c-ae.vercel.app/","workExample":{"@type":"Book","bookFormat":"https://schema.org/EBook","encodingFormat":"application/pdf","name":"Cavando o Poço em Tempo de Crise (livro digital em PDF)","numberOfPages":102,"offers":{"@type":"Offer","price":"27.90","priceCurrency":"BRL","availability":"https://schema.org/InStock","url":"https://pay.hotmart.com/N107559304K?checkoutMode=10"}}}
@@ -200,22 +200,72 @@ dialog.exit-offer{width:min(92vw,540px);max-height:calc(100dvh - 32px);border-ra
 .exit-dismiss{min-height:44px;background:transparent;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:.88rem;cursor:pointer;margin-top:5px;padding:6px 12px}
 @media(max-width:400px){.exit-inner{padding:23px 20px 14px;gap:8px}.exit-cover{width:78px}.exit-content h2{margin-bottom:8px}.exit-content>p{margin-bottom:8px}.exit-prices{margin:5px auto 8px}}
 
+
+/* Conversão: aproveita a primeira dobra e mantém as amostras legíveis. */
+.hero{padding:18px 0 20px}
+.hero-benefits{width:min(100% - 44px,1040px);margin:24px auto 0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:16px;text-align:center}
+.hero-benefits div{min-width:0;display:grid;gap:3px}
+.hero-benefits strong{color:var(--cacau);font-size:.85rem;line-height:1.3}
+.hero-benefits span{color:var(--mute);font-size:.74rem;line-height:1.35}
+.installments{font-size:.95rem;font-weight:600;color:var(--cacau);margin:6px 0 12px}.installments small{display:block;font-size:.7rem;font-weight:400;color:var(--mute)}
+.purchase-note{font-size:.76rem;line-height:1.5;color:var(--mute);margin:10px 0 0}
+.purchase-note strong{color:var(--cacau)}
+.preview-layout{gap:24px}
+.preview-carousel{width:100%;max-width:510px}
+.preview-image{width:100%;max-width:460px}
+.preview-slide figcaption{min-height:30px}
+.preview-transcript{text-align:left;padding:0 12px;background:#fff;border:1px solid var(--line);border-radius:8px;margin:8px auto 0;max-width:460px}
+.preview-transcript summary{font-size:.92rem}
+.preview-transcript p{font:1rem/1.65 system-ui,sans-serif;color:var(--ink);white-space:pre-line}
+.viewer-tools{display:flex;gap:8px;justify-content:flex-end;align-items:center;width:100%;flex-wrap:wrap}
+.viewer-zoom{cursor:pointer;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--cacau);min-height:44px;padding:0 14px;font:600 .84rem system-ui}
+.viewer-scroll{width:100%;max-height:calc(85dvh - 90px);overflow:auto;overscroll-behavior:contain}
+.viewer-scroll img{display:block;max-width:100%;margin:auto;height:auto}
+#image-viewer.zoomed .viewer-scroll img{width:806px;max-width:none;max-height:none;margin:0}
+.final-offer{background:var(--sand);text-align:center}
+.final-offer .wrap{max-width:620px}.final-offer .btn{max-width:420px;margin:14px auto 0}
+@media (min-width:820px){
+.hero{padding:36px 0 22px}
+.hero>.wrap{grid-template-columns:minmax(240px,320px) 1fr;gap:clamp(38px,5vw,76px)}
+.hero .cover{max-width:320px}
+.hero-benefits{margin-top:27px;padding-top:19px}
+.hero-benefits strong{font-size:1rem}
+.hero-benefits span{font-size:.85rem}
+.hero .purchase-note{text-align:left}
+.preview-layout{grid-template-columns:minmax(0,1fr) minmax(0,510px);gap:46px}
+.preview-image{width:100%;max-width:460px}
+}
+@media (max-width:819px){
+.hero-benefits{gap:6px;margin-top:18px;padding-top:13px}
+.hero-benefits strong{font-size:.72rem}
+.hero-benefits span{font-size:.65rem}
+.preview .wrap{width:min(100% - 28px,1040px)}
+.preview-copy{padding:0 8px}
+.preview-image{width:100%;max-width:460px}
+}
+
 </style>
 </head>
 <body>
 <main>
 <header class="hero">
  <div class="wrap">
-  <img class="cover" src="assets/img/capa-480.webp" srcset="assets/img/capa-480.webp 480w, assets/img/capa.webp 760w" sizes="(min-width:820px) 380px, 150px" width="480" height="709" fetchpriority="high" decoding="async" alt="Capa do livro digital Cavando o Poço em Tempo de Crise, de Isabel Araújo Barros">
+  <img class="cover" src="assets/img/capa-480.webp" srcset="assets/img/capa-480.webp 480w, assets/img/capa.webp 760w" sizes="(min-width:820px) 320px, 118px" width="480" height="709" fetchpriority="high" decoding="async" alt="Capa do livro digital Cavando o Poço em Tempo de Crise, de Isabel Araújo Barros">
   <div class="copy">
    <h1>Para quando a fé continua, mas a oração não sai.</h1>
    <p class="sub">Uma leitura sobre fé, resiliência e recomeços para os momentos em que as respostas parecem demorar.</p>
    <p class="meta"><b>Cavando o Poço em Tempo de Crise</b> · Isabel Araújo Barros<br>Livro digital em PDF · 102 páginas · 13 capítulos</p>
-   <div class="price">R$ 27,90<small>Pagamento único · Acesso após confirmação</small></div>
+   <div class="price">R$ 27,90<small>Compra única · Acesso após confirmação</small></div>
+   <p class="installments">ou 2x de R$ 13,95 <small>(simulação; confirme no checkout)</small></p>
 
    <a class="btn checkout" data-cta="hero" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero começar minha leitura</a>
-   <p class="note">Compra segura pela Hotmart · Garantia de 7 dias.</p>
+   <p class="purchase-note">Pix ou cartão · Pagamento seguro pela Hotmart<br><strong>15 dias de garantia</strong> · Solicite reembolso pela Hotmart dentro do prazo.</p>
   </div>
+ </div>
+ <div class="hero-benefits" aria-label="Destaques do livro">
+  <div><strong>Obra publicada</strong><span>Editora Estampa · 2026</span></div>
+  <div><strong>Leitura completa</strong><span>102 páginas · 13 capítulos</span></div>
+  <div><strong>Experiência real</strong><span>Fé, resiliência e recomeços</span></div>
  </div>
 </header>
 
@@ -263,20 +313,140 @@ dialog.exit-offer{width:min(92vw,540px);max-height:calc(100dvh - 32px);border-ra
  <div class="wrap preview-layout">
   <div class="preview-copy">
    <h2 id="preview-title">Folheie antes de escolher.</h2>
-   <p class="mute">Conheça cinco páginas do livro digital original, da apresentação aos primeiros capítulos. Toque na página para ampliar.</p>
+   <p class="mute">Conheça cinco páginas do livro digital original. Avance no seu ritmo, toque para ampliar ou abra a versão em texto.</p>
    <a class="btn checkout" data-cta="preview" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero o livro digital completo · R$ 27,90</a>
   </div>
   <div class="preview-carousel" aria-label="Amostras do livro" aria-roledescription="carrossel">
-   <div class="preview-stage"><figure class="preview-slide" ><button class="preview-image" type="button" data-zoom="assets/img/preview/p05.webp" aria-label="Ampliar: Apresentação"><img src="assets/img/preview/p05.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 5 do PDF: Apresentação"></button><figcaption>Apresentação · Página 5</figcaption></figure>
-<figure class="preview-slide" hidden><button class="preview-image" type="button" data-zoom="assets/img/preview/p09.webp" aria-label="Ampliar: Sumário"><img src="assets/img/preview/p09.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 9 do PDF: Sumário"></button><figcaption>Sumário · Página 9</figcaption></figure>
-<figure class="preview-slide" hidden><button class="preview-image" type="button" data-zoom="assets/img/preview/p13.webp" aria-label="Ampliar: Introdução"><img src="assets/img/preview/p13.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 13 do PDF: Introdução"></button><figcaption>Introdução · Página 13</figcaption></figure>
-<figure class="preview-slide" hidden><button class="preview-image" type="button" data-zoom="assets/img/preview/p17.webp" aria-label="Ampliar: Capítulo 1 — Quando a água começou a faltar"><img src="assets/img/preview/p17.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 17 do PDF: Capítulo 1 — Quando a água começou a faltar"></button><figcaption>Capítulo 1 — Quando a água começou a faltar · Página 17</figcaption></figure>
-<figure class="preview-slide" hidden><button class="preview-image" type="button" data-zoom="assets/img/preview/p27.webp" aria-label="Ampliar: Capítulo 2 — Quando a fé silenciou"><img src="assets/img/preview/p27.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 27 do PDF: Capítulo 2 — Quando a fé silenciou"></button><figcaption>Capítulo 2 — Quando a fé silenciou · Página 27</figcaption></figure></div>
+   <div class="preview-stage"><figure class="preview-slide" ><button class="preview-image" type="button" data-zoom="assets/img/preview/p05.webp" aria-label="Ampliar: Apresentação"><img src="assets/img/preview/p05.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 5 do PDF: Apresentação"></button><figcaption>Apresentação · Página 5</figcaption><details class="preview-transcript"><summary>Ler o texto desta página</summary><p>APRESENTAÇÃO
+
+Todos nós carregamos histórias que nos transformam.
+Algumas dessas histórias nascem em momentos de
+alegria, conquista e celebração. Outras surgem em períodos difíceis, quando somos confrontados pela dor, pela
+perda, pelas incertezas e pelos desafios que parecem
+maiores do que nossas forças.
+Este livro nasceu de uma dessas travessias.
+Ao longo destas páginas, Isabel Barros compartilha
+experiências profundamente humanas, construídas entre
+lágrimas, questionamentos, recomeços e descobertas.
+Com sensibilidade e autenticidade, a autora nos conduz
+por reflexões que ultrapassam sua própria história e alcançam a experiência de qualquer pessoa que já precisou encontrar forças para continuar.
+Mais do que falar sobre crises, esta obra fala sobre
+transformação. Fala sobre o que acontece dentro de nós
+quando somos obrigados a enfrentar situações que não
+escolhemos viver. Fala sobre fé, coragem, resiliência, relacionamentos, família e esperança.
+A cada capítulo, o leitor é convidado não apenas a
+observar uma trajetória de superação, mas também a refletir sobre sua própria caminhada, reconhecendo que os</p></details></figure>
+<figure class="preview-slide" hidden><button class="preview-image" type="button" data-zoom="assets/img/preview/p09.webp" aria-label="Ampliar: Sumário"><img src="assets/img/preview/p09.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 9 do PDF: Sumário"></button><figcaption>Sumário · Página 9</figcaption><details class="preview-transcript"><summary>Ler o texto desta página</summary><p>SUMÁRIO
+
+Introdução
+Sobre cavar quando a água falta .................................13
+
+Capítulo 1
+Quando a água começou a faltar.................................17
+
+Capítulo 2
+Quando a fé silenciou .................................................27
+
+Capítulo 3
+Entre o medo e o milagre ..............................................33
+
+Capítulo 4
+Quando o amor é atravessado pela dor .......................41
+
+Capítulo 5
+Quando trabalhar virou uma batalha .............................47
+
+Capítulo 6
+Quando a doença tenta nos desestabilizar ..................53
+
+Capítulo 7
+A adolescência do filho e a crise de mãe .....................61
+
+Capítulo 8
+Quando o medo se torna crise ....................................67</p></details></figure>
+<figure class="preview-slide" hidden><button class="preview-image" type="button" data-zoom="assets/img/preview/p13.webp" aria-label="Ampliar: Introdução"><img src="assets/img/preview/p13.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 13 do PDF: Introdução"></button><figcaption>Introdução · Página 13</figcaption><details class="preview-transcript"><summary>Ler o texto desta página</summary><p>introd u çã o
+
+SOBRE CAVAR QUANDO
+A ÁGUA FALTA
+
+Existem fases da vida
+em que tudo parece seguir seu curso natural.
+Os dias acontecem, os planos caminham,
+e a gente acredita que, de alguma forma,
+tem controle sobre o que está por vir.
+Até que algo muda.
+E, de repente, aquilo que parecia firme começa a faltar.
+Falta força.
+Falta direção.
+Falta sentido.
+É nesse momento que a vida
+nos apresenta uma realidade que ninguém deseja,
+mas todos, em algum momento, enfrentam: a crise.
+Este livro nasce desse lugar.
+Não de um lugar de respostas prontas,
+mas de vivências reais.
+Não de teorias distantes,
+mas de experiências que atravessam a alma.
+Ao longo dos anos, eu entendi</p></details></figure>
+<figure class="preview-slide" hidden><button class="preview-image" type="button" data-zoom="assets/img/preview/p17.webp" aria-label="Ampliar: Capítulo 1 — Quando a água começou a faltar"><img src="assets/img/preview/p17.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 17 do PDF: Capítulo 1 — Quando a água começou a faltar"></button><figcaption>Capítulo 1 — Quando a água começou a faltar · Página 17</figcaption><details class="preview-transcript"><summary>Ler o texto desta página</summary><p>ca pítu lo 1
+
+QUANDO A ÁGUA
+COMEÇOU A FALTAR
+&quot;A morte não leva apenas quem parte;
+ela leva também a versão de nós que existia
+enquanto aquela pessoa estava aqui.&quot;
+
+Ninguém começa a cavar um poço
+quando tudo está bem.
+A gente cava… quando a água acaba.
+E, para mim, a água começou a faltar em 2015.
+Foi naquele ano que eu perdi a minha mãe.
+Não foi apenas uma perda.
+Foi como se o chão tivesse cedido sob os meus pés,
+como se a vida, que até então parecia firme,
+tivesse revelado, de forma abrupta, a sua fragilidade.
+Há dores que não chegam devagar —
+elas invadem, ocupam e transformam tudo.
+Eu entrei em uma crise.
+Uma crise emocional profunda.
+A morte chega sem pedir licença.
+Não avisa. Não negocia. Não prepara.
+E, de repente, tudo aquilo que parecia certo…
+deixa de ser.
+Os planos perdem o sentido.
+As palavras ficam insuficientes.</p></details></figure>
+<figure class="preview-slide" hidden><button class="preview-image" type="button" data-zoom="assets/img/preview/p27.webp" aria-label="Ampliar: Capítulo 2 — Quando a fé silenciou"><img src="assets/img/preview/p27.webp" width="806" height="1191" loading="lazy" decoding="async" alt="Página 27 do PDF: Capítulo 2 — Quando a fé silenciou"></button><figcaption>Capítulo 2 — Quando a fé silenciou · Página 27</figcaption><details class="preview-transcript"><summary>Ler o texto desta página</summary><p>ca pítu lo 2
+
+QUANDO A FÉ SILENCIOU
+
+“Existem perguntas que não foram feitas para
+serem respondidas, mas para nos tornar maiores
+do que éramos antes delas.”
+
+Há dores que não atingem apenas o coração.
+Elas alcançam a fé.
+Depois que a água começou a faltar dentro de mim,
+eu descobri que a sede não era apenas emocional.
+Era espiritual.
+Eu sempre fui uma pessoa de fé.
+Desde criança, aprendi a orar,
+a confiar, a acreditar que Deus ouvia,
+respondia e cuidava.
+Havia em mim uma certeza construída
+ao longo dos anos: a de que, em meio às dificuldades,
+Deus sempre daria um livramento.
+E, muitas vezes, deu.
+Eu orava… e via respostas.
+Eu temia… e encontrava proteção.
+Eu sonhava… e entendia caminhos.
+Mas, naquele dia, foi diferente.
+No dia em que eu perdi a minha mãe,
+eu havia passado o dia na igreja. Eu orei por ela. Pedi</p></details></figure></div>
    <div class="preview-controls">
     <button type="button" data-prev aria-label="Página anterior">‹</button>
     <div class="preview-dots"><button type="button" data-slide="0" aria-label="Mostrar Apresentação" aria-current="true"></button><button type="button" data-slide="1" aria-label="Mostrar Sumário" aria-current="false"></button><button type="button" data-slide="2" aria-label="Mostrar Introdução" aria-current="false"></button><button type="button" data-slide="3" aria-label="Mostrar Capítulo 1 — Quando a água começou a faltar" aria-current="false"></button><button type="button" data-slide="4" aria-label="Mostrar Capítulo 2 — Quando a fé silenciou" aria-current="false"></button></div>
     <button type="button" data-next aria-label="Próxima página">›</button>
-    <button class="preview-pause" type="button" data-pause aria-label="Pausar rotação">Pausar</button>
+    
    </div>
    <p class="preview-status" aria-live="polite">1 de 5</p>
   </div>
@@ -334,10 +504,10 @@ dialog.exit-offer{width:min(92vw,540px);max-height:calc(100dvh - 32px);border-ra
     <li>Acesso após confirmação do pagamento</li>
    </ul>
    <div class="price">R$ 27,90</div>
+   <p class="installments">ou 2x de R$ 13,95 <small>(simulação; confirme no checkout)</small></p>
 
    <a class="btn checkout" data-cta="offer" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero ler agora</a>
-   <p class="note">Compra processada com segurança pela Hotmart.</p>
-   <p class="guar"><strong>Garantia de 7 dias</strong>, conforme as condições exibidas no checkout da Hotmart.</p>
+   <p class="purchase-note">Pix ou cartão · Pagamento seguro pela Hotmart<br><strong>15 dias de garantia</strong> · Solicite reembolso pela Hotmart dentro do prazo.</p>
   </div>
  </div>
 </section>
@@ -348,12 +518,23 @@ dialog.exit-offer{width:min(92vw,540px);max-height:calc(100dvh - 32px);border-ra
   <details><summary>O livro é físico?</summary><p>Não. Esta oferta é do livro digital em PDF, sem envio de exemplar impresso.</p></details>
   <details><summary>Como recebo o livro digital?</summary><p>O acesso é liberado pela Hotmart assim que o pagamento é confirmado.</p></details>
   <details><summary>Consigo ler no celular?</summary><p>Sim. O arquivo é um PDF e abre em celular, tablet ou computador compatível.</p></details>
-  <details><summary>Como funciona a garantia?</summary><p>A oferta tem garantia de 7 dias, conforme as condições exibidas no checkout da Hotmart, que prevalecem em caso de divergência.</p></details>
+  <details><summary>Quais são as formas de pagamento?</summary><p>Pix ou cartão, de acordo com as opções disponibilizadas no checkout da Hotmart. O valor das parcelas é uma simulação até que a oferta seja configurada; confira o total e as condições antes de pagar.</p></details>
+  <details><summary>Como funciona a garantia?</summary><p>Você pode solicitar o reembolso em até 15 dias após a compra pela plataforma Hotmart. Confira o prazo e as condições da oferta no checkout antes de concluir o pagamento.</p></details>
+ </div>
+</section>
+<section class="final-offer" aria-labelledby="final-title">
+ <div class="wrap">
+  <h2 id="final-title">Comece a sua leitura hoje.</h2>
+  <p class="mute">Cavando o Poço em Tempo de Crise · Isabel Araújo Barros · Livro digital completo.</p>
+  <div class="price">R$ 27,90</div>
+  <p class="installments">ou 2x de R$ 13,95 <small>(simulação; confirme no checkout)</small></p>
+  <a class="btn checkout" data-cta="final" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero começar minha leitura</a>
+  <p class="purchase-note">Pix ou cartão · Pagamento seguro pela Hotmart<br><strong>15 dias de garantia</strong> · Solicite reembolso pela Hotmart dentro do prazo.</p>
  </div>
 </section>
 </main>
 <dialog id="image-viewer" aria-label="Visualização ampliada">
- <div class="viewer-inner"><button class="viewer-close" type="button" aria-label="Fechar visualização">Fechar ×</button><img alt="" src=""></div>
+ <div class="viewer-inner"><div class="viewer-tools"><button class="viewer-zoom" type="button" aria-pressed="false">Ampliar leitura</button><button class="viewer-close" type="button" aria-label="Fechar visualização">Fechar ×</button></div><div class="viewer-scroll"><img alt="" src=""></div></div>
 </dialog>
 
 <footer>
@@ -379,7 +560,7 @@ dialog.exit-offer{width:min(92vw,540px);max-height:calc(100dvh - 32px);border-ra
    <h2 id="exit-title">Antes de ir, uma condição especial.</h2>
    <p id="exit-description">Comece a leitura de <em>Cavando o Poço em Tempo de Crise</em> com um valor especial.</p>
    <div class="exit-prices"><span class="exit-old">De R$ 27,90</span><strong>R$ 19,90</strong><small>Economize R$ 8,00</small></div>
-   <p class="exit-meta">Livro digital em PDF · 102 páginas<br>Pagamento único · Garantia de 7 dias</p>
+   <p class="exit-meta">Livro digital em PDF · 102 páginas<br>Pix ou cartão · Garantia de 15 dias</p>
    <button type="button" class="btn exit-buy" disabled>Quero aproveitar esta oferta</button>
    <p class="exit-preview-note" hidden>Checkout da oferta em configuração.</p>
    <button type="button" class="exit-dismiss" data-exit-close>Não, obrigado.</button>
@@ -436,31 +617,31 @@ document.querySelectorAll('.checkout').forEach(a=>{
 });
 
 
-/* Carrossel: rotação de 5s somente visível, pausa ao interagir e respeita movimento reduzido. */
-const carousel=document.querySelector('.preview-carousel'),slides=[...carousel.querySelectorAll('.preview-slide')],dots=[...carousel.querySelectorAll('[data-slide]')],pauseBtn=carousel.querySelector('[data-pause]'),status=carousel.querySelector('.preview-status');
-let current=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,interacting=false;
-function showSlide(i){current=(i+slides.length)%slides.length;slides.forEach((slide,j)=>slide.hidden=j!==current);dots.forEach((dot,j)=>dot.setAttribute('aria-current',String(j===current)));status.textContent=(current+1)+' de '+slides.length;}
-function setPause(p){paused=p;pauseBtn.textContent=p?'Reproduzir':'Pausar';pauseBtn.setAttribute('aria-label',p?'Retomar rotação':'Pausar rotação');}
-setPause(paused);
-function manual(i){setPause(true);showSlide(i);}
+/* Amostra: apenas navegação voluntária; nunca avança durante a leitura. */
+const carousel=document.querySelector('.preview-carousel'),slides=[...carousel.querySelectorAll('.preview-slide')],dots=[...carousel.querySelectorAll('[data-slide]')],status=carousel.querySelector('.preview-status');
+let current=0;
+function manual(i){
+ current=(i+slides.length)%slides.length;
+ slides.forEach((slide,j)=>slide.hidden=j!==current);
+ dots.forEach((dot,j)=>dot.setAttribute('aria-current',String(j===current)));
+ status.textContent=(current+1)+' de '+slides.length;
+}
 carousel.querySelector('[data-prev]').addEventListener('click',()=>manual(current-1));
 carousel.querySelector('[data-next]').addEventListener('click',()=>manual(current+1));
 dots.forEach((dot,i)=>dot.addEventListener('click',()=>manual(i)));
-pauseBtn.addEventListener('click',()=>setPause(!paused));
-carousel.addEventListener('mouseenter',()=>interacting=true);carousel.addEventListener('mouseleave',()=>interacting=false);
-carousel.addEventListener('focusin',()=>interacting=true);carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget))interacting=false;});
-if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.25}).observe(carousel);else visible=true;
-setInterval(()=>{if(visible&&!paused&&!interacting&&!document.hidden&&!viewer.open)showSlide(current+1);},5000);
 let touchStart=null;
 carousel.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX},{passive:true});
 carousel.addEventListener('touchend',e=>{if(touchStart===null)return;const delta=e.changedTouches[0].clientX-touchStart;if(Math.abs(delta)>55)manual(current+(delta<0?1:-1));touchStart=null},{passive:true});
 const viewer=document.getElementById('image-viewer'),viewerImage=viewer.querySelector('img');
-document.querySelectorAll('[data-zoom]').forEach(btn=>btn.addEventListener('click',()=>{setPause(true);viewerImage.src=btn.dataset.zoom;viewerImage.alt=btn.querySelector('img')?.alt||'Registro original dos comentários públicos';viewer.showModal();}));
+const zoomBtn=viewer.querySelector('.viewer-zoom');
+function resetZoom(){viewer.classList.remove('zoomed');zoomBtn.setAttribute('aria-pressed','false');zoomBtn.textContent='Ampliar leitura';}
+zoomBtn.addEventListener('click',()=>{const on=viewer.classList.toggle('zoomed');zoomBtn.setAttribute('aria-pressed',String(on));zoomBtn.textContent=on?'Ajustar à tela':'Ampliar leitura';});
+document.querySelectorAll('[data-zoom]').forEach(btn=>btn.addEventListener('click',()=>{resetZoom();viewerImage.src=btn.dataset.zoom;viewerImage.alt=btn.querySelector('img')?.alt||'Registro original dos comentários públicos';viewer.showModal();}));
 viewer.querySelector('.viewer-close').addEventListener('click',()=>viewer.close());
 viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
 
 /* FAQOpen */
-document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{
+document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{
  if(d.open)meta('trackCustom','FAQOpen',{question:d.querySelector('summary').textContent.trim()});
 }));
 document.querySelectorAll('[data-support]').forEach(a=>a.addEventListener('click',()=>meta('trackCustom','SupportClick',{channel:a.dataset.support})));

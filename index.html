@@ -381,7 +381,7 @@ dialog.exit-offer{width:min(92vw,540px);max-height:calc(100dvh - 32px);border-ra
    <div class="exit-prices"><span class="exit-old">De R$ 27,90</span><strong>R$ 19,90</strong><small>Economize R$ 8,00</small></div>
    <p class="exit-meta">Livro digital em PDF · 102 páginas<br>Pagamento único · Garantia de 7 dias</p>
    <button type="button" class="btn exit-buy" disabled>Quero aproveitar esta oferta</button>
-   <p class="exit-preview-note" hidden>Prévia: checkout da oferta ainda em configuração.</p>
+   <p class="exit-preview-note" hidden>Checkout da oferta em configuração.</p>
    <button type="button" class="exit-dismiss" data-exit-close>Não, obrigado.</button>
   </div>
  </div>
@@ -490,26 +490,33 @@ viewer.addEventListener('close',refreshSticky);
 update();
 
 /* Downsell: preencher EXIT_CHECKOUT_URL com a oferta de R$ 19,90 da Hotmart.
-   Sem URL, o modal só abre no modo de prévia (?preview-downsell=1) e não envia eventos. */
+   Sem URL, o modal aparece normalmente, mas o botão de compra fica desativado. */
 const EXIT_CHECKOUT_URL="";
 const EXIT_VALUE=19.90;
 const exitDialog=document.getElementById('exit-offer'),exitBuy=exitDialog.querySelector('.exit-buy');
 const exitPreview=incoming.get('preview-downsell')==='1';
 let validExitURL=null;
 try{const u=new URL(EXIT_CHECKOUT_URL);if(u.protocol==='https:'&&u.hostname==='pay.hotmart.com')validExitURL=u;}catch(e){}
-let exitSeen=false,checkoutClicked=false;
-try{exitSeen=sessionStorage.getItem('cavando_exit_v1')==='1'}catch(e){}
-const enteredAt=Date.now();
-let maxProgress=0,lastScroll=Math.max(0,scrollY),upDistance=0;
-function openExit(preview=false){
- if(exitDialog.open||viewer.open||(!preview&&(!validExitURL||exitSeen||checkoutClicked||document.hidden)))return;
+let exitSeen=false,checkoutClicked=false,backGuardArmed=false,openedOnBack=false;
+try{exitSeen=sessionStorage.getItem('cavando_exit_v2')==='1'}catch(e){}
+const isMobileExit=()=>matchMedia('(pointer:coarse)').matches||innerWidth<=819;
+const exitDismiss=exitDialog.querySelector('.exit-dismiss');
+function openExit(preview=false,fromBack=false){
+ if(exitDialog.open||viewer.open||(!preview&&(exitSeen||checkoutClicked||document.hidden)))return false;
+ openedOnBack=fromBack;
+ exitDismiss.textContent=fromBack?'Não, obrigado. Sair da página':'Não, obrigado.';
  if(!preview){
-  exitSeen=true;try{sessionStorage.setItem('cavando_exit_v1','1')}catch(e){}
-  meta('trackCustom','ExitOfferShown',{value:EXIT_VALUE,currency:CURRENCY});
+  exitSeen=true;try{sessionStorage.setItem('cavando_exit_v2','1')}catch(e){}
+  if(validExitURL)meta('trackCustom','ExitOfferShown',{value:EXIT_VALUE,currency:CURRENCY});
  }
  exitDialog.showModal();
+ return true;
 }
-exitDialog.querySelectorAll('[data-exit-close]').forEach(b=>b.addEventListener('click',()=>exitDialog.close()));
+exitDialog.querySelectorAll('[data-exit-close]').forEach(b=>b.addEventListener('click',()=>{
+ const leave=b===exitDismiss&&openedOnBack;
+ exitDialog.close();
+ if(leave)history.back();
+}));
 exitDialog.addEventListener('click',e=>{if(e.target===exitDialog)exitDialog.close()});
 exitDialog.addEventListener('close',refreshSticky);
 if(validExitURL){
@@ -524,18 +531,33 @@ if(validExitURL){
  });
 }else{exitDialog.querySelector('.exit-preview-note').hidden=false;}
 document.querySelectorAll('.checkout').forEach(a=>a.addEventListener('click',()=>checkoutClicked=true));
-document.addEventListener('mouseout',e=>{
- if(!matchMedia('(pointer:fine)').matches||e.relatedTarget||e.clientY>12||Date.now()-enteredAt<8000)return;
- if(maxProgress>=.15||Date.now()-enteredAt>=20000)openExit();
+/* Desktop: saída real pelo topo (em direção à barra de endereço/abas). */
+function desktopExit(e){
+ if(isMobileExit()||e.relatedTarget||e.clientY>15)return;
+ openExit();
+}
+document.addEventListener('mouseout',desktopExit);
+document.documentElement.addEventListener('mouseleave',desktopExit);
+
+/* Mobile: uma única entrada de histórico, criada após interação real.
+   No primeiro Voltar mostra a oferta. No segundo Voltar, ou em "Sair da página",
+   a navegação continua. Nunca repete pushState nem impede a saída. */
+function armBackGuard(e){
+ if(!isMobileExit()||exitSeen||backGuardArmed||checkoutClicked||exitPreview||!e.isTrusted)return;
+ if(e.target?.closest?.('a.checkout,dialog'))return;
+ try{
+  if(history.state?.cavandoExitGuard===true){backGuardArmed=true;return;}
+  history.pushState({...history.state,cavandoExitGuard:true},'',location.href);
+  backGuardArmed=true;
+ }catch(err){}
+}
+document.addEventListener('touchend',armBackGuard,{passive:true,capture:true});
+document.addEventListener('click',armBackGuard,{capture:true});
+addEventListener('popstate',()=>{
+ if(!backGuardArmed)return;
+ backGuardArmed=false;
+ openExit(false,true);
 });
-addEventListener('scroll',()=>{
- const y=Math.max(0,scrollY),available=Math.max(1,document.documentElement.scrollHeight-innerHeight);
- maxProgress=Math.max(maxProgress,y/available);
- if(y<lastScroll)upDistance+=lastScroll-y;else if(y>lastScroll+8)upDistance=0;
- lastScroll=y;
- /* Mobile: sinal contextual de retorno à parte superior, sem interceptar Voltar. */
- if(matchMedia('(pointer:coarse)').matches&&maxProgress>=.35&&upDistance>=180&&Date.now()-enteredAt>=15000)openExit();
-},{passive:true});
 if(exitPreview)openExit(true);
 
 })();

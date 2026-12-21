@@ -180,6 +180,26 @@ footer strong{color:#fff;font-weight:600}footer a{color:inherit;text-decoration:
 .sticky-in{gap:9px}.sticky-in img{flex:none;width:35px;height:50px;object-fit:cover;border-radius:3px}.sticky-in span{font-size:.74rem}.sticky-in b{font:600 1.16rem/1.25 var(--serif);white-space:nowrap}.sticky .btn{font-size:.88rem;min-height:46px;padding:10px 13px;letter-spacing:0;white-space:nowrap}
 @media(min-width:820px){.sticky{left:auto;right:24px;bottom:24px;width:380px;margin:0;padding:10px 12px}.sticky-in img{width:42px;height:60px}.sticky-in{gap:12px}}
 @media(max-width:350px){.sticky-in img{display:none}.sticky .btn{font-size:.82rem;padding:10px 8px}}
+
+/* Oferta de saída: modal acessível, sem urgência artificial ou bloqueio de saída. */
+dialog.exit-offer{width:min(92vw,540px);max-height:calc(100dvh - 32px);border-radius:18px;overflow:auto;margin:auto;padding:0;background:#f7f9fc;box-shadow:0 20px 90px #081c3455}
+.exit-offer::backdrop{background:#0b1928b5}
+.exit-inner{position:relative;padding:28px 30px 20px;text-align:center;display:grid;gap:12px;justify-items:center}
+.exit-cover{width:94px;height:auto;border-radius:3px;box-shadow:0 12px 22px -13px #18324a99}
+.exit-content h2{font-size:clamp(1.55rem,6.2vw,2.15rem);margin-bottom:10px}
+.exit-content>p{color:var(--mute);font-size:.94rem;line-height:1.45;margin:0 auto 12px;max-width:28em}
+.exit-prices{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px auto 12px}
+.exit-old{font-size:.9rem;color:var(--mute);text-decoration:line-through}
+.exit-prices strong{font:600 clamp(2.6rem,10vw,3.4rem)/1.1 var(--serif);color:var(--cacau)}
+.exit-prices small{font-size:.8rem;font-weight:600;color:#365e4c;background:#e5efe9;padding:3px 11px;border-radius:999px}
+.exit-content .exit-meta{font-size:.79rem;color:var(--mute);margin-bottom:14px}
+.exit-buy{width:100%;border:0;cursor:pointer;font-family:inherit;font-size:.95rem;line-height:1.3;min-height:54px}
+.exit-buy:disabled{opacity:.62;cursor:not-allowed}
+.exit-content .exit-preview-note{font-size:.75rem;margin:8px auto 0}
+.exit-close{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:1.8rem;line-height:1;background:transparent;border:0;border-radius:50%;color:var(--cacau);cursor:pointer}
+.exit-dismiss{min-height:44px;background:transparent;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:.88rem;cursor:pointer;margin-top:5px;padding:6px 12px}
+@media(max-width:400px){.exit-inner{padding:23px 20px 14px;gap:8px}.exit-cover{width:78px}.exit-content h2{margin-bottom:8px}.exit-content>p{margin-bottom:8px}.exit-prices{margin:5px auto 8px}}
+
 </style>
 </head>
 <body>
@@ -351,6 +371,22 @@ footer strong{color:#fff;font-weight:600}footer a{color:inherit;text-decoration:
  </div>
 </footer>
 
+<dialog id="exit-offer" class="exit-offer" aria-labelledby="exit-title" aria-describedby="exit-description">
+ <div class="exit-inner">
+  <button class="exit-close" type="button" data-exit-close aria-label="Fechar oferta">×</button>
+  <img src="assets/img/capa-480.webp" width="480" height="709" loading="lazy" decoding="async" alt="Capa de Cavando o Poço em Tempo de Crise" class="exit-cover">
+  <div class="exit-content">
+   <h2 id="exit-title">Antes de ir, uma condição especial.</h2>
+   <p id="exit-description">Comece a leitura de <em>Cavando o Poço em Tempo de Crise</em> com um valor especial.</p>
+   <div class="exit-prices"><span class="exit-old">De R$ 27,90</span><strong>R$ 19,90</strong><small>Economize R$ 8,00</small></div>
+   <p class="exit-meta">Livro digital em PDF · 102 páginas<br>Pagamento único · Garantia de 7 dias</p>
+   <button type="button" class="btn exit-buy" disabled>Quero aproveitar esta oferta</button>
+   <p class="exit-preview-note" hidden>Prévia: checkout da oferta ainda em configuração.</p>
+   <button type="button" class="exit-dismiss" data-exit-close>Não, obrigado.</button>
+  </div>
+ </div>
+</dialog>
+
 <div class="sticky" id="stickyCta" aria-hidden="true">
 
  <div class="sticky-in">
@@ -452,6 +488,56 @@ addEventListener('scroll',refreshSticky,{passive:true});
 addEventListener('resize',refreshSticky,{passive:true});
 viewer.addEventListener('close',refreshSticky);
 update();
+
+/* Downsell: preencher EXIT_CHECKOUT_URL com a oferta de R$ 19,90 da Hotmart.
+   Sem URL, o modal só abre no modo de prévia (?preview-downsell=1) e não envia eventos. */
+const EXIT_CHECKOUT_URL="";
+const EXIT_VALUE=19.90;
+const exitDialog=document.getElementById('exit-offer'),exitBuy=exitDialog.querySelector('.exit-buy');
+const exitPreview=incoming.get('preview-downsell')==='1';
+let validExitURL=null;
+try{const u=new URL(EXIT_CHECKOUT_URL);if(u.protocol==='https:'&&u.hostname==='pay.hotmart.com')validExitURL=u;}catch(e){}
+let exitSeen=false,checkoutClicked=false;
+try{exitSeen=sessionStorage.getItem('cavando_exit_v1')==='1'}catch(e){}
+const enteredAt=Date.now();
+let maxProgress=0,lastScroll=Math.max(0,scrollY),upDistance=0;
+function openExit(preview=false){
+ if(exitDialog.open||viewer.open||(!preview&&(!validExitURL||exitSeen||checkoutClicked||document.hidden)))return;
+ if(!preview){
+  exitSeen=true;try{sessionStorage.setItem('cavando_exit_v1','1')}catch(e){}
+  meta('trackCustom','ExitOfferShown',{value:EXIT_VALUE,currency:CURRENCY});
+ }
+ exitDialog.showModal();
+}
+exitDialog.querySelectorAll('[data-exit-close]').forEach(b=>b.addEventListener('click',()=>exitDialog.close()));
+exitDialog.addEventListener('click',e=>{if(e.target===exitDialog)exitDialog.close()});
+exitDialog.addEventListener('close',refreshSticky);
+if(validExitURL){
+ exitBuy.disabled=false;
+ exitBuy.addEventListener('click',()=>{
+  const u=new URL(validExitURL.toString());
+  pass.forEach(k=>{const v=incoming.get(k);if(v)u.searchParams.set(k,v)});
+  const sck=u.searchParams.get('sck')||'lp_ae_exit_1990';
+  u.searchParams.set('sck',oppref?sck+'|oppref:'+oppref:sck);
+  if(!exitPreview)meta('track','InitiateCheckout',{content_name:NAME,content_type:'product',value:EXIT_VALUE,currency:CURRENCY,cta_position:'exit_downsell'});
+  location.assign(u.toString());
+ });
+}else{exitDialog.querySelector('.exit-preview-note').hidden=false;}
+document.querySelectorAll('.checkout').forEach(a=>a.addEventListener('click',()=>checkoutClicked=true));
+document.addEventListener('mouseout',e=>{
+ if(!matchMedia('(pointer:fine)').matches||e.relatedTarget||e.clientY>12||Date.now()-enteredAt<8000)return;
+ if(maxProgress>=.15||Date.now()-enteredAt>=20000)openExit();
+});
+addEventListener('scroll',()=>{
+ const y=Math.max(0,scrollY),available=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ maxProgress=Math.max(maxProgress,y/available);
+ if(y<lastScroll)upDistance+=lastScroll-y;else if(y>lastScroll+8)upDistance=0;
+ lastScroll=y;
+ /* Mobile: sinal contextual de retorno à parte superior, sem interceptar Voltar. */
+ if(matchMedia('(pointer:coarse)').matches&&maxProgress>=.35&&upDistance>=180&&Date.now()-enteredAt>=15000)openExit();
+},{passive:true});
+if(exitPreview)openExit(true);
+
 })();
 </script>
 </body>

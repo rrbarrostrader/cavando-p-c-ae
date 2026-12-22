@@ -244,6 +244,29 @@ dialog.exit-offer{width:min(92vw,540px);max-height:calc(100dvh - 32px);border-ra
 .preview-image{width:100%;max-width:460px}
 }
 
+
+/* Prova social real, com identificação e acesso ao registro original. */
+.hero-social{border-left:2px solid var(--gold);padding-left:10px;display:grid;gap:2px;margin:10px auto 12px;text-align:left;max-width:420px}
+.hero-social-quote{font:italic 1rem/1.35 var(--serif);color:var(--cacau)}
+.hero-social a{font-size:.74rem;color:var(--terra);text-decoration:underline;text-underline-offset:2px}
+@media(min-width:820px){.hero-social{margin-left:0}.hero-social-quote{font-size:1.02rem}}
+.proof-intro{color:var(--mute);font-size:.9rem}
+.reader-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch;margin:22px 0 14px}
+.reader-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-align:left;background:#fff;padding:20px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.reader-card blockquote,.story-reaction blockquote{border:0;padding:0;margin:0;background:none;font:italic 1.14rem/1.5 var(--serif);color:var(--cacau)}
+.reader-featured{border-left:3px solid var(--gold)}
+.reader-source{display:grid;gap:5px;font-size:.77rem;color:var(--mute);text-align:left;overflow-wrap:anywhere}
+.reader-source strong{font-weight:650;color:var(--terra)}
+.reader-source button{min-height:44px;width:fit-content;max-width:100%;padding:6px 0;border:0;background:none;color:var(--terra);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.story-reaction{border-top:1px solid var(--line);text-align:left;padding:20px 0 0;max-width:730px;margin:20px auto 0}
+.story-label{font-size:.8rem;color:var(--mute);margin-bottom:8px;font-weight:650}
+.story-reaction .reader-source{margin-top:10px}
+.faq details ol{margin:0 0 12px;padding-left:23px;color:var(--ink);font-size:.93rem}
+.faq details li{padding:3px 0}.faq details a{color:var(--cta);text-underline-offset:3px}
+footer{padding-bottom:26px!important}
+@media(min-width:820px){.reader-grid{grid-template-columns:1.35fr 1fr 1fr;gap:14px}}
+@media(max-width:819px){.hero-social{margin-block:8px}.hero-social-quote{font-size:.95rem}.hero-social a{font-size:.69rem}.reader-card{padding:17px}}
+
 </style>
 </head>
 <body>
@@ -255,7 +278,8 @@ dialog.exit-offer{width:min(92vw,540px);max-height:calc(100dvh - 32px);border-ra
    <h1>Para quando a fé continua, mas a oração não sai.</h1>
    <p class="sub">Uma leitura sobre fé, resiliência e recomeços para os momentos em que as respostas parecem demorar.</p>
    <p class="meta"><b>Cavando o Poço em Tempo de Crise</b> · Isabel Araújo Barros<br>Livro digital em PDF · 102 páginas · 13 capítulos</p>
-   <div class="price">R$ 27,90<small>Compra única · Acesso após confirmação</small></div>
+   <div class="hero-social"><span class="hero-social-quote">“Amei os 13 capítulos...”</span><a href="#depoimentos">Elizangela · comentário no Instagram</a></div>
+   <div class="price">R$ 27,90<small>Compra única · Acesso liberado quando o pagamento for confirmado</small></div>
    <p class="installments">ou 2x de R$ 13,95 <small>(simulação; confirme no checkout)</small></p>
 
    <a class="btn checkout" data-cta="hero" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero começar minha leitura</a>
@@ -453,14 +477,29 @@ eu havia passado o dia na igreja. Eu orei por ela. Pedi</p></details></figure></
  </div>
 </section>
 
-<section class="reader-proof" aria-labelledby="reader-title">
+<section class="reader-proof" id="depoimentos" aria-labelledby="reader-title">
  <div class="wrap">
-  <h2 id="reader-title">Uma história que já encontrou outros corações.</h2>
+  <h2 id="reader-title">O que dizem as leitoras</h2>
+  <p class="proof-intro">Comentários reais publicados no Instagram da autora.</p>
   <div class="reader-grid">
-   <blockquote>“Estou no capítulo 10! amandoooo ❤️”<cite>Comentário público de leitora no Instagram da autora</cite></blockquote>
-   <blockquote>“Simplesmente envolvente, impactante e reflexivo [...] Amei os 13 capítulos...”<cite>Comentário público de leitora no Instagram da autora</cite></blockquote>
+   <article class="reader-card reader-featured">
+    <blockquote>“Simplesmente envolvente, impactante e reflexivo o teu Livro: Cavando o Poço em Tempo de Crise. [...] Amei os 13 capítulos...”</blockquote>
+    <div class="reader-source"><strong>@elizangela.ferreira.1501</strong><button type="button" data-zoom="assets/img/prova-1.webp">Ver comentário original</button></div>
+   </article>
+   <article class="reader-card">
+    <blockquote>“estou no capítulo 10! amandoooo ❤️”</blockquote>
+    <div class="reader-source"><strong>@emillylaynee</strong><button type="button" data-zoom="assets/img/prova-1.webp">Ver comentário original</button></div>
+   </article>
+   <article class="reader-card">
+    <blockquote>“leitura maravilhosa”</blockquote>
+    <div class="reader-source"><strong>@silvania.sa.5458</strong><button type="button" data-zoom="assets/img/prova-leitura-outubro.webp">Ver comentário original</button></div>
+   </article>
   </div>
-  <button class="proof-source" type="button" data-zoom="assets/img/prova-1.webp">Ver registro original dos comentários</button>
+  <div class="story-reaction">
+   <p class="story-label">Comentário sobre a história da autora</p>
+   <blockquote>“Sua história nos emocionou e nos mostrou que mesmo em crise não devemos perder o que mais importante nós temos a fé em Deus.”</blockquote>
+   <div class="reader-source"><strong>@miracilda1_</strong><button type="button" data-zoom="assets/img/prova-2.webp">Ver comentário original</button></div>
+  </div>
  </div>
 </section>
 
@@ -501,7 +540,7 @@ eu havia passado o dia na igreja. Eu orei por ela. Pedi</p></details></figure></
    <ul>
     <li>PDF com 102 páginas e 13 capítulos</li>
     <li>Para celular, tablet ou computador</li>
-    <li>Acesso após confirmação do pagamento</li>
+    <li>Acesso liberado quando o pagamento for confirmado</li>
    </ul>
    <div class="price">R$ 27,90</div>
    <p class="installments">ou 2x de R$ 13,95 <small>(simulação; confirme no checkout)</small></p>
@@ -515,11 +554,14 @@ eu havia passado o dia na igreja. Eu orei por ela. Pedi</p></details></figure></
 <section aria-labelledby="t5" style="padding-top:36px">
  <div class="wrap faq">
   <h2 id="t5">Perguntas frequentes</h2>
-  <details><summary>O livro é físico?</summary><p>Não. Esta oferta é do livro digital em PDF, sem envio de exemplar impresso.</p></details>
-  <details><summary>Como recebo o livro digital?</summary><p>O acesso é liberado pela Hotmart assim que o pagamento é confirmado.</p></details>
-  <details><summary>Consigo ler no celular?</summary><p>Sim. O arquivo é um PDF e abre em celular, tablet ou computador compatível.</p></details>
-  <details><summary>Quais são as formas de pagamento?</summary><p>Pix ou cartão, de acordo com as opções disponibilizadas no checkout da Hotmart. O valor das parcelas é uma simulação até que a oferta seja configurada; confira o total e as condições antes de pagar.</p></details>
-  <details><summary>Como funciona a garantia?</summary><p>Você pode solicitar o reembolso em até 15 dias após a compra pela plataforma Hotmart. Confira o prazo e as condições da oferta no checkout antes de concluir o pagamento.</p></details>
+  <details><summary>O livro é físico?</summary><p>Não. Esta é a versão digital em PDF, sem envio de exemplar impresso.</p></details>
+  <details><summary>Como recebo o livro digital?</summary><p>Quando o pagamento for confirmado, a Hotmart enviará ao e-mail cadastrado as instruções para acessar o livro. Você também pode consultar suas compras em <a href="https://consumer.hotmart.com/" target="_blank" rel="noopener">Minhas compras</a>. Confira a caixa de spam se não localizar a mensagem.</p></details>
+  <details><summary>Por quanto tempo posso acessar o livro?</summary><p>O prazo de acesso à plataforma segue as condições da oferta na Hotmart. Confira essa informação antes de concluir o pagamento.</p></details>
+  <details><summary>Preciso ler pela Hotmart ou posso baixar o PDF?</summary><p>O livro é entregue em formato PDF. A forma de acesso e a opção de download dependem da configuração do produto na Hotmart; confira as instruções de entrega antes de comprar.</p></details>
+  <details><summary>Posso ler no celular, tablet ou computador?</summary><p>Sim. O livro digital pode ser lido nesses dispositivos com um leitor de PDF compatível.</p></details>
+  <details><summary>Posso imprimir o livro?</summary><p>A possibilidade de impressão depende das permissões do arquivo entregue. A oferta não inclui exemplar físico; confirme as condições de uso antes de comprar.</p></details>
+  <details><summary>Quais são as formas de pagamento?</summary><p>Pix ou cartão, conforme as opções disponíveis no checkout da Hotmart. O parcelamento mostrado na página é uma simulação; confira o valor total e as condições antes de pagar.</p></details>
+  <details><summary>Como funciona a garantia de 15 dias?</summary><p>Você pode solicitar o reembolso dentro do prazo de garantia da oferta. Confirme o prazo no checkout antes de comprar.</p><ol><li>Acesse <a href="https://refund.hotmart.com/" target="_blank" rel="noopener">refund.hotmart.com</a>.</li><li>Informe o número da transação que consta no e-mail da compra.</li><li>Confirme o código de segurança recebido no e-mail cadastrado.</li><li>Conclua as informações solicitadas e acompanhe a confirmação por e-mail.</li></ol><p>Se precisar de ajuda, entre em contato pelo <a href="suporte.html">suporte do livro</a>.</p></details>
  </div>
 </section>
 <section class="final-offer" aria-labelledby="final-title">
@@ -649,6 +691,7 @@ document.querySelectorAll('[data-support]').forEach(a=>a.addEventListener('click
 /* Sticky após a primeira oferta: card compacto em celular e desktop. */
 const sticky=document.getElementById('stickyCta'),sLink=sticky.querySelector('a');
 const heroCTA=document.querySelector('[data-cta="hero"]'),offerCTA=document.querySelector('[data-cta="offer"]');
+const finalSection=document.querySelector('.final-offer'),siteFooter=document.querySelector('footer');
 const marks=new Set();
 let shown=false,tick=false;
 function setSticky(on){
@@ -660,7 +703,9 @@ function update(){
  const d=document.documentElement,max=Math.max(1,d.scrollHeight-innerHeight),y=Math.min(Math.max(0,scrollY),max);
  const hero=heroCTA.getBoundingClientRect(),offer=offerCTA.getBoundingClientRect();
  const offerVisible=offer.top>=0&&offer.bottom<=innerHeight-100;
- setSticky(y>40&&hero.bottom<=0&&!offerVisible&&!viewer.open);
+ const finalReached=finalSection.getBoundingClientRect().top<=innerHeight+16;
+ const footerReached=siteFooter.getBoundingClientRect().top<=innerHeight+16;
+ setSticky(y>40&&hero.bottom<=0&&!offerVisible&&!finalReached&&!footerReached&&!viewer.open);
  const pct=Math.round(y/max*100);
  [25,50,75,90].forEach(m=>{if(pct>=m&&!marks.has(m)){marks.add(m);meta('trackCustom','ScrollDepth',{percent:m})}});
 }

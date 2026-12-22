@@ -302,6 +302,21 @@ footer{padding-bottom:26px!important}
 @media(min-width:820px){.hero .guarantee-box{margin-left:0}}
 @media(max-width:380px){.guarantee-box{padding:10px;gap:10px}.guarantee-seal{width:66px;height:66px;flex-basis:66px}.guarantee-copy strong{font-size:1.09rem}}
 
+/* Identificação e benefícios emocionais: claros, legíveis e sem prometer resultados. */
+.reader-journey{padding:44px 0;background:var(--bg)}
+.journey-grid{display:grid;gap:16px;text-align:left}
+.journey-panel{min-width:0;padding:24px 22px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.journey-panel h2{font-size:clamp(1.48rem,4.8vw,2rem);margin-bottom:20px}
+.journey-benefits{background:#eef3f8;border-top:3px solid var(--gold)}
+.journey-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.journey-list li{position:relative;padding-left:25px;font-size:.95rem;line-height:1.55;color:var(--ink);min-width:0}
+.journey-list li::before{content:"";position:absolute;left:2px;top:.48em;width:10px;height:6px;border-left:2px solid var(--terra);border-bottom:2px solid var(--terra);transform:rotate(-45deg)}
+.journey-list strong{display:block;color:var(--cacau);font-weight:700;font-size:1rem;margin-bottom:3px}
+.journey-list span{display:block;color:var(--mute)}
+.reader-journey .journey-note{font-size:.94rem;color:var(--mute);margin:20px auto 0;max-width:620px;line-height:1.55;text-align:center}
+@media(min-width:820px){.reader-journey{padding:56px 0}.journey-grid{grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.journey-panel{padding:30px 30px 28px}.journey-panel h2{margin-bottom:22px}.journey-list li{font-size:1rem}}
+@media(max-width:380px){.journey-panel{padding:20px 16px}.hero .btn{font-size:.94rem;padding-inline:15px}}
+
 </style>
 </head>
 <body>
@@ -311,13 +326,13 @@ footer{padding-bottom:26px!important}
   <img class="cover" src="assets/img/capa-480.webp" srcset="assets/img/capa-480.webp 480w, assets/img/capa.webp 760w" sizes="(min-width:820px) 320px, 118px" width="480" height="709" fetchpriority="high" decoding="async" alt="Capa do livro digital Cavando o Poço em Tempo de Crise, de Isabel Araújo Barros">
   <div class="copy">
    <h1>Para quando a fé continua, mas a oração não sai.</h1>
-   <p class="sub">Uma leitura sobre fé, resiliência e recomeços para os momentos em que as respostas parecem demorar.</p>
+   <p class="sub">Uma leitura cristã que convida a acolher as perguntas difíceis, renovar a esperança e encontrar coragem para recomeçar, mesmo quando as respostas demoram.</p>
    <p class="meta"><b>Cavando o Poço em Tempo de Crise</b> · Isabel Araújo Barros<br>Livro digital em PDF · 102 páginas · 13 capítulos</p>
    <div class="hero-social"><span class="reader-avatar avatar-elizangela" aria-hidden="true"></span><div class="hero-bubble"><span class="hero-social-quote">“Amei os 13 capítulos...”</span><a href="#depoimentos">Elizangela · comentário no Instagram</a></div></div>
    <div class="price">R$ 27,90<small>Compra única · Acesso liberado quando o pagamento for confirmado</small></div>
    <p class="installments">ou 2x de R$ 13,95 <small>(simulação; confirme no checkout)</small></p>
 
-   <a class="btn checkout" data-cta="hero" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero começar minha leitura</a>
+   <a class="btn checkout" data-cta="hero" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero começar minha leitura hoje</a>
    <p class="purchase-note">Pix ou cartão · Pagamento seguro pela Hotmart</p>
    <div class="guarantee-box">
     <div class="guarantee-seal" aria-hidden="true"><span class="seal-star">✦</span><b>15</b><span>DIAS</span><span class="seal-star">✦</span></div>
@@ -332,13 +347,28 @@ footer{padding-bottom:26px!important}
  </div>
 </header>
 
-<section class="ident" aria-labelledby="t1">
+<section class="ident reader-journey" aria-labelledby="t1">
  <div class="wrap">
-  <h2 id="t1">Há fases da vida em que as respostas demoram a chegar.</h2>
-  <p class="mute">Em 13 capítulos, Isabel Araújo Barros compartilha uma travessia real: perdas, mudanças, perguntas sobre a fé e recomeços. Uma obra literária de testemunho e reflexão, sem fórmulas, para ler no seu ritmo.</p>
-  <ul class="chips" aria-label="Alguns capítulos do livro">
-   <li>Quando a água começou a faltar</li><li>Quando a fé silenciou</li><li>Entre o medo e o milagre</li><li>As cicatrizes que ficam</li><li>Onde a vida continua</li>
-  </ul>
+  <div class="journey-grid">
+   <div class="journey-panel journey-fit">
+    <h2 id="t1">Este livro é para você se…</h2>
+    <ul class="journey-list">
+     <li>Busca uma leitura de fé para os dias de incerteza.</li>
+     <li>Quer acolher as próprias perguntas quando as orações parecem não ter resposta.</li>
+     <li>Procura inspiração para seguir em frente depois de perdas ou mudanças.</li>
+     <li>Deseja um momento de reflexão e esperança com Deus, no seu ritmo.</li>
+    </ul>
+   </div>
+   <div class="journey-panel journey-benefits" aria-labelledby="benefit-title">
+    <h2 id="benefit-title">O que esta leitura pode trazer para sua vida</h2>
+    <ul class="journey-list">
+     <li><strong>Acolhimento</strong><span>Reconhecer, na história real de Isabel, que as dúvidas e os dias difíceis também fazem parte da caminhada de fé.</span></li>
+     <li><strong>Esperança renovada</strong><span>Refletir sobre a presença de Deus e a possibilidade de novos começos, mesmo sem todas as respostas.</span></li>
+     <li><strong>Coragem para continuar</strong><span>Encontrar inspiração para atravessar mudanças com fé, resiliência e perseverança.</span></li>
+    </ul>
+   </div>
+  </div>
+  <p class="journey-note">São 13 capítulos de testemunho e reflexão, para você ler no seu tempo e levar para a sua caminhada.</p>
  </div>
 </section>
 
@@ -603,7 +633,7 @@ eu havia passado o dia na igreja. Eu orei por ela. Pedi</p></details></figure></
    <div class="price">R$ 27,90</div>
    <p class="installments">ou 2x de R$ 13,95 <small>(simulação; confirme no checkout)</small></p>
 
-   <a class="btn checkout" data-cta="offer" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero ler agora</a>
+   <a class="btn checkout" data-cta="offer" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero meu livro digital agora</a>
    <p class="purchase-note">Pix ou cartão · Pagamento seguro pela Hotmart</p>
    <div class="guarantee-box">
     <div class="guarantee-seal" aria-hidden="true"><span class="seal-star">✦</span><b>15</b><span>DIAS</span><span class="seal-star">✦</span></div>
@@ -628,11 +658,11 @@ eu havia passado o dia na igreja. Eu orei por ela. Pedi</p></details></figure></
 </section>
 <section class="final-offer" aria-labelledby="final-title">
  <div class="wrap">
-  <h2 id="final-title">Comece a sua leitura hoje.</h2>
+  <h2 id="final-title">Um novo começo pode nascer de uma leitura.</h2>
   <p class="mute">Cavando o Poço em Tempo de Crise · Isabel Araújo Barros · Livro digital completo.</p>
   <div class="price">R$ 27,90</div>
   <p class="installments">ou 2x de R$ 13,95 <small>(simulação; confirme no checkout)</small></p>
-  <a class="btn checkout" data-cta="final" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero começar minha leitura</a>
+  <a class="btn checkout" data-cta="final" href="https://pay.hotmart.com/N107559304K?checkoutMode=10">Quero reencontrar minha força</a>
   <p class="purchase-note">Pix ou cartão · Pagamento seguro pela Hotmart</p>
    <div class="guarantee-box">
     <div class="guarantee-seal" aria-hidden="true"><span class="seal-star">✦</span><b>15</b><span>DIAS</span><span class="seal-star">✦</span></div>

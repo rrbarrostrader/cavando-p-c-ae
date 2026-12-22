@@ -167,12 +167,20 @@ footer strong{color:#fff;font-weight:600}footer a{color:inherit;text-decoration:
 .author-highlight{border-left:3px solid var(--gold);font:italic 1.24rem/1.45 var(--serif);padding:4px 0 4px 16px;margin:20px 0 0;color:var(--cacau)}
 .launch-proof{border-top:1px solid var(--line);padding-top:24px;margin-top:30px;display:grid;gap:18px;align-items:center}
 .launch-copy h3{font-size:1.5rem}.launch-copy p{font-size:.93rem;margin-bottom:10px}
-.launch-proof .photos{max-width:360px;width:100%;margin:auto}
-.launch-proof .photos img{aspect-ratio:4/5;object-position:center}
+.launch-proof .photos{width:100%;max-width:900px;margin:0 auto;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.launch-copy{max-width:760px}
+.launch-proof .photos figure{min-width:0;text-align:left}
+.launch-proof .photos figure:first-child{width:min(100%,280px);margin-inline:auto}
+.launch-proof .photos img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:8px}
+.launch-proof .photo-open{display:block;width:100%;padding:0;background:transparent;border:0;cursor:zoom-in;border-radius:8px;overflow:hidden;box-shadow:0 9px 28px -17px #18324a77}
+.launch-proof .photos figcaption{color:var(--cacau);font-size:.84rem;margin-top:9px;line-height:1.4}
+.launch-proof .photo-tip{font-size:.75rem;color:var(--mute);margin:0;text-align:center}
 @media(min-width:820px){
 .author-layout{grid-template-columns:minmax(240px,320px) 1fr;gap:56px;max-width:900px}
 .author-portrait{width:100%;max-width:320px}
-.launch-proof{grid-template-columns:1fr 280px;gap:40px;max-width:900px;margin-top:35px;padding-top:28px}
+.launch-proof{grid-template-columns:1fr;gap:22px;max-width:900px;margin-top:35px;padding-top:28px}
+.launch-proof .photos{grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:18px}
+.launch-proof .photos figure:first-child{width:100%;margin:0}
 }
 
 /* Cartão flutuante: aparece após a primeira oferta sair da tela. */
@@ -552,9 +560,10 @@ eu havia passado o dia na igreja. Eu orei por ela. Pedi</p></details></figure></
    <p class="isbn">ISBN 978-65-6039-201-4 · Editora Estampa</p>
   </div>
   <div class="photos" aria-labelledby="t3">
-   <figure><img src="assets/img/obra-real.webp" width="1000" height="1500" loading="lazy" decoding="async" alt="Isabel Araújo Barros lendo um trecho do livro durante o lançamento"><figcaption>A autora no lançamento.</figcaption></figure>
-   <figure><img src="assets/img/evento-3.webp" width="1365" height="2048" loading="lazy" decoding="async" alt="Leitores segurando exemplares do livro no lançamento"><figcaption>Leitores no evento, em Imperatriz (MA).</figcaption></figure>
+   <figure><button class="photo-open" type="button" data-zoom="assets/img/obra-real.webp" aria-label="Ampliar foto da autora no lançamento"><img src="assets/img/obra-real.webp" width="1000" height="1500" loading="lazy" decoding="async" alt="Isabel Araújo Barros lendo um trecho do livro durante o lançamento"></button><figcaption>A autora no lançamento.</figcaption></figure>
+   <figure><button class="photo-open" type="button" data-zoom="assets/img/evento-1.webp" aria-label="Ampliar foto dos participantes do lançamento"><img src="assets/img/evento-1.webp" width="2048" height="1365" loading="lazy" decoding="async" alt="Isabel Araújo Barros ao lado de participantes do lançamento segurando exemplares do livro"></button><figcaption>Participantes do lançamento, em Imperatriz (MA).</figcaption></figure>
   </div>
+  <p class="photo-tip">Toque ou clique nas fotos para ampliar.</p>
  </div>
 </section>
 
@@ -604,7 +613,7 @@ eu havia passado o dia na igreja. Eu orei por ela. Pedi</p></details></figure></
 </section>
 </main>
 <dialog id="image-viewer" aria-label="Visualização ampliada">
- <div class="viewer-inner"><div class="viewer-tools"><button class="viewer-zoom" type="button" aria-pressed="false">Ampliar leitura</button><button class="viewer-close" type="button" aria-label="Fechar visualização">Fechar ×</button></div><div class="viewer-scroll"><img alt="" src=""></div></div>
+ <div class="viewer-inner"><div class="viewer-tools"><button class="viewer-zoom" type="button" aria-pressed="false">Ampliar imagem</button><button class="viewer-close" type="button" aria-label="Fechar visualização">Fechar ×</button></div><div class="viewer-scroll"><img alt="" src=""></div></div>
 </dialog>
 
 <footer>
@@ -704,8 +713,8 @@ carousel.addEventListener('touchstart',e=>{touchStart=e.touches[0].clientX},{pas
 carousel.addEventListener('touchend',e=>{if(touchStart===null)return;const delta=e.changedTouches[0].clientX-touchStart;if(Math.abs(delta)>55)manual(current+(delta<0?1:-1));touchStart=null},{passive:true});
 const viewer=document.getElementById('image-viewer'),viewerImage=viewer.querySelector('img');
 const zoomBtn=viewer.querySelector('.viewer-zoom');
-function resetZoom(){viewer.classList.remove('zoomed');zoomBtn.setAttribute('aria-pressed','false');zoomBtn.textContent='Ampliar leitura';}
-zoomBtn.addEventListener('click',()=>{const on=viewer.classList.toggle('zoomed');zoomBtn.setAttribute('aria-pressed',String(on));zoomBtn.textContent=on?'Ajustar à tela':'Ampliar leitura';});
+function resetZoom(){viewer.classList.remove('zoomed');zoomBtn.setAttribute('aria-pressed','false');zoomBtn.textContent='Ampliar imagem';}
+zoomBtn.addEventListener('click',()=>{const on=viewer.classList.toggle('zoomed');zoomBtn.setAttribute('aria-pressed',String(on));zoomBtn.textContent=on?'Ajustar à tela':'Ampliar imagem';});
 document.querySelectorAll('[data-zoom]').forEach(btn=>btn.addEventListener('click',()=>{resetZoom();viewerImage.src=btn.dataset.zoom;viewerImage.alt=btn.querySelector('img')?.alt||'Registro original dos comentários públicos';viewer.showModal();}));
 viewer.querySelector('.viewer-close').addEventListener('click',()=>viewer.close());
 viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});

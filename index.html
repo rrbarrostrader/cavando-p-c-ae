@@ -1,30 +1,13 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-    <script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"5ARgSkVtLyS5QfT66DHZGq",debug:true});</script>
 <meta charset="utf-8">
 <meta name="p:domain_verify" content="62c1b61c5c31ed0f7a855bc9b722d9a5"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F7F9FC">
 <!-- RRBFY: integracao de UTMs e Pixel da Meta -->
 <script src="https://rrbfyutm.vercel.app/api/utm-script.js" async></script>
-<script src="https://rrbfyutm.vercel.app/api/pixel.js?id=00f1b241-9d69-41e6-9c43-aea8f3e400f8" async></script>
-<!-- Pinterest Tag - IAB FAPEGMA ID 2613828100260 (tag base + visita de página; nenhuma conversão é enviada por esta landing page) -->
-<script>
-!function(e){if(!window.pintrk){window.pintrk = function () {
-window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
-  n=window.pintrk;n.queue=[],n.version="3.0";var
-  t=document.createElement("script");t.async=!0,t.src=e;var
-  r=document.getElementsByTagName("script")[0];
-  r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-pintrk('load', '2613828100260');
-pintrk('page');
-</script>
-<noscript>
-<img height="1" width="1" style="display:none;" alt=""
-  src="https://ct.pinterest.com/v3/?event=init&tid=2613828100260&noscript=1" />
-</noscript>
-<!-- end Pinterest Tag -->
+<script src="https://rrbfyutm.vercel.app/api/pixel.js?id=aaabb9e3-27b2-4c36-85b4-ef8e35403f19" async></script>
 
 <title>Cavando o Poço em Tempo de Crise | Livro digital cristão</title>
 <meta name="description" content="Livro digital de Isabel Araújo Barros: uma leitura sobre fé, resiliência e recomeços em 13 capítulos e 102 páginas. Leia um trecho. R$ 27,90.">
@@ -599,21 +582,21 @@ footer{padding-bottom:26px!important}
 (()=>{
 "use strict";
 const CHECKOUT_URL="https://pay.hotmart.com/G109117554G?off=zda4nuci&checkoutMode=10";
-/* ===== PINTEREST =====
-   Aqui só existem a tag base e a visita de página (no <head>).
-   Nenhum evento de conversão sai desta landing page: clicar no botão ou abrir a Hotmart
-   não é venda. A venda real deve vir da confirmação de transação (Hotmart / API de conversões). */
-
-/* ===== Atribuição: repassa parâmetros recebidos; nunca sobrescreve sck ===== */
+/* O RRBFY centraliza UTMs, identificadores de clique e atribuição.
+   Preservamos o identificador de CTA e o parâmetro de oferta da Hotmart. */
 const incoming=new URLSearchParams(location.search);
-const pass=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid','src','sck','xcod'];
 const oppref=incoming.get('oppref');
+function checkoutUrl(base, fallbackSck){
+ const u=new URL(base);
+ const sck=incoming.get('sck')||fallbackSck;
+ u.searchParams.set('sck',oppref?sck+'|oppref:'+oppref:sck);
+ const href=u.toString();
+ try{
+  return typeof window.RRBFY?.decorateUrl==='function' ? window.RRBFY.decorateUrl(href) : href;
+ }catch(e){return href;}
+}
 document.querySelectorAll('.checkout').forEach(a=>{
- const u=new URL(CHECKOUT_URL),cta=a.dataset.cta||'cta';
- pass.forEach(k=>{const v=incoming.get(k);if(v)u.searchParams.set(k,v)});
- const baseSck=u.searchParams.get('sck')||'lp_claudio2_'+cta;
-  u.searchParams.set('sck',oppref ? baseSck+'|oppref:'+oppref : baseSck);
- a.href=u.toString();
+ a.href=checkoutUrl(CHECKOUT_URL,'lp_claudio2_'+(a.dataset.cta||'cta'));
 });
 
 
@@ -680,11 +663,7 @@ exitDialog.addEventListener('close',refreshSticky);
 if(validExitURL){
  exitBuy.disabled=false;
  exitBuy.addEventListener('click',()=>{
-  const u=new URL(validExitURL.toString());
-  pass.forEach(k=>{const v=incoming.get(k);if(v)u.searchParams.set(k,v)});
-  const sck=u.searchParams.get('sck')||'lp_ae_exit_1990';
-  u.searchParams.set('sck',oppref?sck+'|oppref:'+oppref:sck);
-  location.assign(u.toString());
+  location.assign(checkoutUrl(validExitURL.toString(),'lp_ae_exit_1990'));
  });
 }else{exitDialog.querySelector('.exit-preview-note').hidden=false;}
 document.querySelectorAll('.checkout').forEach(a=>a.addEventListener('click',()=>checkoutClicked=true));
